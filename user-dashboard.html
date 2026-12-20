@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Register or log in to findIT to see your listings, claim requests and saved items.">
+    <title>User Dashboard | findIT</title>
+    <link rel="icon" href="images/logo.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header and navigation bar (same on every page) -->
+    <header class="header">
+        <div class="container header-row">
+            <a href="index.html" class="logo">
+                <img src="images/logo.svg" alt="findIT logo">
+                <strong>find<span>IT</span></strong>
+            </a>
+            <button class="menu-btn" id="menu-btn">&#9776;</button>
+            <nav class="nav" id="nav">
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="lost-items.html">Lost Items</a></li>
+                    <li><a href="found-items.html">Found Items</a></li>
+                    <li class="dropdown" id="report-menu">
+                        <button class="dropdown-btn" id="report-btn">Report Item &#9662;</button>
+                        <ul class="dropdown-menu">
+                            <li><a href="report-lost.html">Report Lost Item</a></li>
+                            <li><a href="report-found.html">Report Found Item</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="search.html">Search Items</a></li>
+                    <li><a href="user-dashboard.html">User Dashboard</a></li>
+                    <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Small message box used by showMessage() in script.js -->
+    <div class="toast" id="toast"></div>
+
+    <main>
+        <section class="banner">
+            <div class="container">
+                <h1 id="welcome">User Dashboard</h1>
+                <p>Your personal dashboard. Track your reports, claims and saved items here.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+
+                <!-- Login and registration (shown when nobody is logged in) -->
+                <div id="auth">
+                    <p class="demo-note">Please log in or register to report items, claim items and see your dashboard.</p>
+
+                    <div class="columns auth">
+                        <form class="form" id="login-form" novalidate>
+                            <h2>Log In</h2>
+                            <div class="field">
+                                <label for="login-email">Email Address</label>
+                                <input type="email" id="login-email">
+                                <small class="error-text" id="login-email-error"></small>
+                            </div>
+                            <div class="field">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password">
+                                <small class="error-text" id="login-password-error"></small>
+                            </div>
+                            <button class="btn btn-primary">Log In</button>
+                        </form>
+
+                        <form class="form" id="register-form" novalidate>
+                            <h2>Register</h2>
+                            <div class="field">
+                                <label for="reg-name">Full Name</label>
+                                <input id="reg-name">
+                                <small class="error-text" id="reg-name-error"></small>
+                            </div>
+                            <div class="field">
+                                <label for="reg-student-id">Student ID</label>
+                                <input id="reg-student-id" placeholder="Example: CS-2026-014">
+                                <small class="error-text" id="reg-student-id-error"></small>
+                            </div>
+                            <div class="field">
+                                <label for="reg-email">Email Address</label>
+                                <input type="email" id="reg-email">
+                                <small class="error-text" id="reg-email-error"></small>
+                            </div>
+                            <div class="field">
+                                <label for="reg-password">Password</label>
+                                <input type="password" id="reg-password">
+                                <small class="error-text" id="reg-password-error"></small>
+                            </div>
+                            <div class="field">
+                                <label for="reg-confirm">Confirm Password</label>
+                                <input type="password" id="reg-confirm">
+                                <small class="error-text" id="reg-confirm-error"></small>
+                            </div>
+                            <button class="btn btn-accent">Register</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Dashboard (hidden until a student logs in) -->
+                <div class="hidden" id="dashboard">
+
+                <!-- Profile summary -->
+                <div class="panel" style="margin-top: 0;">
+                    <div class="heading">
+                        <h2>My Profile</h2>
+                        <button class="btn btn-primary btn-small" id="user-logout">Log Out</button>
+                    </div>
+                    <div class="profile">
+                        <div class="avatar" id="profile-avatar"></div>
+                        <div class="profile-details">
+                            <p><strong>Name:</strong> <span id="profile-name"></span></p>
+                            <p><strong>Student ID:</strong> <span id="profile-id"></span></p>
+                            <p><strong>Email:</strong> <span id="profile-email"></span></p>
+                            <p><strong>Member since:</strong> <span id="profile-joined"></span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My statistics -->
+                <div class="stats" style="margin-top: 24px;">
+                    <div class="stat">
+                        <span class="number" id="my-total-count">0</span>
+                        <span class="label">Total Reported Items</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number" id="my-lost-count">0</span>
+                        <span class="label">Total Lost Items</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number" id="my-found-count">0</span>
+                        <span class="label">Total Found Items</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number" id="my-active-count">0</span>
+                        <span class="label">Active Listings</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number" id="my-returned-count">0</span>
+                        <span class="label">Successfully Returned</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number" id="my-pending-count">0</span>
+                        <span class="label">Pending Claims</span>
+                    </div>
+                </div>
+
+                <!-- Quick actions -->
+                <div class="panel">
+                    <h2>Quick Actions</h2>
+                    <div class="actions">
+                        <a class="btn btn-accent" href="report-lost.html">Report Lost Item</a>
+                        <a class="btn btn-accent" href="report-found.html">Report Found Item</a>
+                        <a class="btn btn-primary" href="my-listings.html">Manage My Listings</a>
+                        <a class="btn btn-outline" href="search.html">Search Items</a>
+                    </div>
+                </div>
+
+                <!-- My recent listings -->
+                <div class="panel">
+                    <div class="heading">
+                        <h2>My Recent Listings</h2>
+                        <a href="my-listings.html">View all listings</a>
+                    </div>
+                    <div class="table-box">
+                        <table class="table">
+                            <thead>
+                                <tr><th>ID</th><th>Item</th><th>Type</th><th>Date</th><th>Status</th><th>Details</th></tr>
+                            </thead>
+                            <tbody id="my-recent"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- My claim requests -->
+                <div class="panel">
+                    <h2>My Claim Requests</h2>
+                    <div class="table-box">
+                        <table class="table">
+                            <thead>
+                                <tr><th>Claim ID</th><th>Item</th><th>Date</th><th>Status</th></tr>
+                            </thead>
+                            <tbody id="my-claims"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Saved items -->
+                <div class="panel">
+                    <h2>Saved Items</h2>
+                    <div id="saved"></div>
+                </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (same on every page) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>findIT</h3>
+                    <p>Lost Something? Let's Find It Together.</p>
+                    <p>A campus lost and found portal made as a university ICT project.</p>
+                </div>
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="search.html">Search Items</a></li>
+                        <li><a href="my-listings.html">My Listings</a></li>
+                        <li><a href="claim-item.html">Claim an Item</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contact</h3>
+                    <p>Student Affairs Office, Admin Block</p>
+                    <p>findit@campus.edu</p>
+                    <p><a href="contact.html">Send us a message</a></p>
+                </div>
+            </div>
+            <p class="copyright">&copy; <span id="year"></span> findIT &ndash; Campus Lost &amp; Found Portal</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript files -->
+    <script src="js/storage.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/items.js"></script>
+    <script src="js/forms.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

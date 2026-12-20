@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Send a claim request for a found item that belongs to you.">
+    <title>Claim Item | findIT</title>
+    <link rel="icon" href="images/logo.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header and navigation bar (same on every page) -->
+    <header class="header">
+        <div class="container header-row">
+            <a href="index.html" class="logo">
+                <img src="images/logo.svg" alt="findIT logo">
+                <strong>find<span>IT</span></strong>
+            </a>
+            <button class="menu-btn" id="menu-btn">&#9776;</button>
+            <nav class="nav" id="nav">
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="lost-items.html">Lost Items</a></li>
+                    <li><a href="found-items.html">Found Items</a></li>
+                    <li class="dropdown" id="report-menu">
+                        <button class="dropdown-btn" id="report-btn">Report Item &#9662;</button>
+                        <ul class="dropdown-menu">
+                            <li><a href="report-lost.html">Report Lost Item</a></li>
+                            <li><a href="report-found.html">Report Found Item</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="search.html">Search Items</a></li>
+                    <li><a href="user-dashboard.html">User Dashboard</a></li>
+                    <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Small message box used by showMessage() in script.js -->
+    <div class="toast" id="toast"></div>
+
+    <main>
+        <section class="banner">
+            <div class="container">
+                <h1>Claim Item</h1>
+                <p>Tell us why this found item belongs to you.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+
+                <!-- Confirmation box (hidden until the claim is saved) -->
+                <div class="success-box hidden" id="success-box">
+                    <h2>Claim Request Sent</h2>
+                    <p>Your claim was saved with the ID <strong id="new-id"></strong>. The administrator will review it. You can check its status in your dashboard.</p>
+                    <div class="buttons">
+                        <a class="btn btn-primary" href="user-dashboard.html">Go to My Dashboard</a>
+                        <a class="btn btn-outline" href="found-items.html">Back to Found Items</a>
+                    </div>
+                </div>
+
+                <form class="form" id="claim-form" novalidate>
+                    <h2>Item</h2>
+                    <div class="row">
+                        <div class="field">
+                            <label for="ref">Item Reference ID</label>
+                            <input id="ref" placeholder="Example: F1007">
+                            <small class="error-text" id="ref-error"></small>
+                        </div>
+                        <div class="field">
+                            <label for="item">Item Name</label>
+                            <input id="item">
+                            <small class="error-text" id="item-error"></small>
+                        </div>
+                    </div>
+
+                    <h2>Your Details</h2>
+                    <div class="field">
+                        <label for="name">Claimant Name</label>
+                        <input id="name">
+                        <small class="error-text" id="name-error"></small>
+                    </div>
+                    <div class="row">
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <input type="email" id="email">
+                            <small class="error-text" id="email-error"></small>
+                        </div>
+                        <div class="field">
+                            <label for="phone">Phone Number</label>
+                            <input id="phone">
+                            <small class="error-text" id="phone-error"></small>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="reason">Reason for Claiming</label>
+                        <textarea id="reason" placeholder="Explain why this item is yours"></textarea>
+                        <small class="error-text" id="reason-error"></small>
+                    </div>
+                    <div class="field">
+                        <label for="extra">Additional Identifying Information (optional)</label>
+                        <textarea id="extra" placeholder="Marks, stickers, contents or anything only the owner would know"></textarea>
+                    </div>
+
+                    <div class="buttons">
+                        <button class="btn btn-accent">Submit Claim</button>
+                        <a class="btn btn-outline" href="found-items.html">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (same on every page) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>findIT</h3>
+                    <p>Lost Something? Let's Find It Together.</p>
+                    <p>A campus lost and found portal made as a university ICT project.</p>
+                </div>
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="search.html">Search Items</a></li>
+                        <li><a href="my-listings.html">My Listings</a></li>
+                        <li><a href="claim-item.html">Claim an Item</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contact</h3>
+                    <p>Student Affairs Office, Admin Block</p>
+                    <p>findit@campus.edu</p>
+                    <p><a href="contact.html">Send us a message</a></p>
+                </div>
+            </div>
+            <p class="copyright">&copy; <span id="year"></span> findIT &ndash; Campus Lost &amp; Found Portal</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript files -->
+    <script src="js/storage.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/forms.js"></script>
+</body>
+</html>

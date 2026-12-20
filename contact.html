@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact the findIT team with questions or feedback about the campus lost and found portal.">
+    <title>Contact Us | findIT</title>
+    <link rel="icon" href="images/logo.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header and navigation bar (same on every page) -->
+    <header class="header">
+        <div class="container header-row">
+            <a href="index.html" class="logo">
+                <img src="images/logo.svg" alt="findIT logo">
+                <strong>find<span>IT</span></strong>
+            </a>
+            <button class="menu-btn" id="menu-btn">&#9776;</button>
+            <nav class="nav" id="nav">
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="lost-items.html">Lost Items</a></li>
+                    <li><a href="found-items.html">Found Items</a></li>
+                    <li class="dropdown" id="report-menu">
+                        <button class="dropdown-btn" id="report-btn">Report Item &#9662;</button>
+                        <ul class="dropdown-menu">
+                            <li><a href="report-lost.html">Report Lost Item</a></li>
+                            <li><a href="report-found.html">Report Found Item</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="search.html">Search Items</a></li>
+                    <li><a href="user-dashboard.html">User Dashboard</a></li>
+                    <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Small message box used by showMessage() in script.js -->
+    <div class="toast" id="toast"></div>
+
+    <main>
+        <section class="banner">
+            <div class="container">
+                <h1>Contact Us</h1>
+                <p>Have a question or feedback? Send us a message.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="contact">
+                    <form class="form" id="contact-form" novalidate>
+                        <h2>Send a Message</h2>
+                        <div class="row">
+                            <div class="field">
+                                <label for="name">Name</label>
+                                <input id="name">
+                                <small class="error-text" id="name-error"></small>
+                            </div>
+                            <div class="field">
+                                <label for="email">Email</label>
+                                <input type="email" id="email">
+                                <small class="error-text" id="email-error"></small>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="subject">Subject</label>
+                            <input id="subject">
+                            <small class="error-text" id="subject-error"></small>
+                        </div>
+                        <div class="field">
+                            <label for="message">Message</label>
+                            <textarea id="message"></textarea>
+                            <small class="error-text" id="message-error"></small>
+                        </div>
+                        <button class="btn btn-accent">Send Message</button>
+                    </form>
+
+                    <div class="info contact-info">
+                        <h3>Contact Information</h3>
+                        <p><strong>Office</strong><br>Student Affairs Office, Room 12, Admin Block</p>
+                        <p><strong>Email</strong><br>findit@campus.edu</p>
+                        <p><strong>Phone</strong><br>(051) 555-0123</p>
+                        <p><strong>Office Hours</strong><br>Monday to Friday, 9:00 AM to 4:00 PM</p>
+                        <p>You may also find your answer on the <a href="faq.html">FAQ page</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (same on every page) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>findIT</h3>
+                    <p>Lost Something? Let's Find It Together.</p>
+                    <p>A campus lost and found portal made as a university ICT project.</p>
+                </div>
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="search.html">Search Items</a></li>
+                        <li><a href="my-listings.html">My Listings</a></li>
+                        <li><a href="claim-item.html">Claim an Item</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contact</h3>
+                    <p>Student Affairs Office, Admin Block</p>
+                    <p>findit@campus.edu</p>
+                    <p><a href="contact.html">Send us a message</a></p>
+                </div>
+            </div>
+            <p class="copyright">&copy; <span id="year"></span> findIT &ndash; Campus Lost &amp; Found Portal</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript files -->
+    <script src="js/storage.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/forms.js"></script>
+</body>
+</html>

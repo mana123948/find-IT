@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about findIT, the campus lost and found portal, its purpose, mission and vision.">
+    <title>About Us | findIT</title>
+    <link rel="icon" href="images/logo.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header and navigation bar (same on every page) -->
+    <header class="header">
+        <div class="container header-row">
+            <a href="index.html" class="logo">
+                <img src="images/logo.svg" alt="findIT logo">
+                <strong>find<span>IT</span></strong>
+            </a>
+            <button class="menu-btn" id="menu-btn">&#9776;</button>
+            <nav class="nav" id="nav">
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="lost-items.html">Lost Items</a></li>
+                    <li><a href="found-items.html">Found Items</a></li>
+                    <li class="dropdown" id="report-menu">
+                        <button class="dropdown-btn" id="report-btn">Report Item &#9662;</button>
+                        <ul class="dropdown-menu">
+                            <li><a href="report-lost.html">Report Lost Item</a></li>
+                            <li><a href="report-found.html">Report Found Item</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="search.html">Search Items</a></li>
+                    <li><a href="user-dashboard.html">User Dashboard</a></li>
+                    <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Small message box used by showMessage() in script.js -->
+    <div class="toast" id="toast"></div>
+
+    <main>
+        <section class="banner">
+            <div class="container">
+                <h1>About Us</h1>
+                <p>Learn what findIT is and why it was made.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container text">
+                <h2 class="title">What is findIT?</h2>
+                <p>findIT is a campus lost and found portal. It is one place where students and staff can report items they have lost, post items they have found and ask for their belongings back.</p>
+                <p>The website was made as a university ICT project using only HTML, CSS and JavaScript.</p>
+            </div>
+        </section>
+
+        <section class="section light">
+            <div class="container">
+                <div class="columns">
+                    <div class="info">
+                        <h3>The Problem</h3>
+                        <p>Every week students lose ID cards, keys, chargers and books on campus. Notices on boards and messages in chat groups are easy to miss, so many found items never reach their owners.</p>
+                    </div>
+                    <div class="info">
+                        <h3>Our Purpose</h3>
+                        <p>findIT keeps all lost and found reports in one organised place. Anyone can search the listings in a few seconds and contact the person who reported the item.</p>
+                    </div>
+                    <div class="info">
+                        <h3>Our Mission</h3>
+                        <p>To help every lost item on campus return to its owner quickly, safely and without stress.</p>
+                    </div>
+                    <div class="info">
+                        <h3>Our Vision</h3>
+                        <p>A helpful campus community where students look after each other's belongings and nothing stays lost for long.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="title">How the Website Works</h2>
+                <p class="subtitle">The main steps from reporting an item to getting it back.</p>
+                <div class="steps">
+                    <div class="step">
+                        <span class="step-num">1</span>
+                        <h3>Report an item</h3>
+                        <p>Use the Report Lost Item or Report Found Item form and add an image link if you have one.</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">2</span>
+                        <h3>Browse and search</h3>
+                        <p>Your report appears in the listings where other students can search and filter it.</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">3</span>
+                        <h3>Send a claim</h3>
+                        <p>The owner sends a claim request and explains how the item can be identified.</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">4</span>
+                        <h3>Admin approval</h3>
+                        <p>The administrator checks the claim, approves it and marks the item as returned.</p>
+                    </div>
+                </div>
+                <p style="margin-top: 28px;">
+                    <a class="btn btn-primary" href="lost-items.html">View Lost Items</a>
+                    <a class="btn btn-outline" href="found-items.html">View Found Items</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (same on every page) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>findIT</h3>
+                    <p>Lost Something? Let's Find It Together.</p>
+                    <p>A campus lost and found portal made as a university ICT project.</p>
+                </div>
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="search.html">Search Items</a></li>
+                        <li><a href="my-listings.html">My Listings</a></li>
+                        <li><a href="claim-item.html">Claim an Item</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contact</h3>
+                    <p>Student Affairs Office, Admin Block</p>
+                    <p>findit@campus.edu</p>
+                    <p><a href="contact.html">Send us a message</a></p>
+                </div>
+            </div>
+            <p class="copyright">&copy; <span id="year"></span> findIT &ndash; Campus Lost &amp; Found Portal</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript files -->
+    <script src="js/storage.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
